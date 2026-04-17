@@ -1,0 +1,83 @@
+{% extends 'base/base.html' %}
+
+ {% block content %}
+<div class="d-flex align-items-center justify-content-center mt-5">
+  <i class="bi bi-receipt me-2 fs-2">🛒</i> 
+  <h1 class="mb-0">Sales History</h1>
+</div>
+  <form action="" method="post">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label for="disabledTextInput" class="form-label">Item-Name</label>
+        <input type="text" value="{{sell.item_name|default:""}}" name="item_name" id="disabledTextInput" class="form-control" placeholder="UserName" />
+      </div>
+      <div class="mb-3">
+        <label for="disabledTextInput" class="form-label">Per Day Sell</label>
+        <input type="number" value="{{sell.perday_sell|default:""}}" name="perday_sell" id="disabledTextInput" class="form-control" placeholder="UserName" />
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+ 
+
+
+
+    <div class="table-responsive mt-5" role="region" aria-label="Data table" tabindex="0">
+      <table class="table table-striped" role="table">
+        <caption class="visually-hidden">Sell History</caption>
+        <thead>
+          <tr role="row">
+            <th scope="col" role="columnheader" aria-sort="none">
+              
+               Item Name
+                <i class="fas fa-sort ms-1" aria-hidden="true"></i>
+              </button>
+            </th>
+            <th scope="col" role="columnheader" aria-sort="none">
+                Per Day Sell
+                <i class="fas fa-sort ms-1" aria-hidden="true"></i>
+              </button>
+            </th>
+            <th scope="col" role="columnheader">
+              
+              Per Month Sell
+            </th>
+            <th scope="col" role="columnheader">
+              
+              Date
+            </th>
+            <th scope="col" role="columnheader">
+              
+              Action
+            </th>
+            
+
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in sells %}
+
+          <tr role="row">
+            <td role="cell"> {{s.item_name}} </td>
+            <td role="cell">{{s.perday_sell}}  </td>
+            <td role="cell">{{s.per_month_sell}}  </td>
+            <td role="cell">{{s.date}}  </td>
+            <td  role="cell">
+              <a class="btn btn-info" href="{% url "Editsell" s.id %}">Edit</a>
+              <a class="btn btn-danger" href="{% url "Deletesell" s.id %}">Delete</a>
+            </td>
+            
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- Screen reader announcements -->
+    <div class="visually-hidden" role="status" aria-live="polite" id="tableStatus">
+      Table sorting and action status updates
+    </div>
+
+
+
+ {% endblock %}

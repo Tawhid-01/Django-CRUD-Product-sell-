@@ -1,0 +1,92 @@
+{% extends 'base/base.html' %}
+
+ {% block content %}
+ <div class="d-flex align-items-center justify-content-center mt-5">
+  <i class="bi bi-receipt me-2 fs-2">🧥</i> 
+  <h1 class="mb-0">Product History</h1>
+</div>
+  <form action="" method="post">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label for="disabledTextInput" class="form-label">Name</label>
+        <input type="text" value="{{product.name|default:""}}" name="name" id="disabledTextInput" class="form-control" placeholder="UserName" />
+      </div>
+      <div class="mb-3">
+        <label for="disabledTextInput" class="form-label">Price</label>
+        <input type="number" value="{{product.price|default:""}}" name="price" id="disabledTextInput" class="form-control" placeholder="UserName" />
+      </div>
+      <div class="mb-3">
+        <label for="disabledTextInput" class="form-label">Quantity</label>
+        <input type="number" value="{{product.quantity|default:""}}" name="quantity" id="disabledTextInput" class="form-control" placeholder="UserName" />
+      </div>
+      <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+ 
+
+
+
+    <div class="table-responsive mt-5" role="region" aria-label="Data table" tabindex="0">
+      <table class="table table-striped" role="table">
+        <caption class="visually-hidden">Product</caption>
+        <thead>
+          <tr role="row">
+            <th scope="col" role="columnheader" aria-sort="none">
+              
+               Name
+                <i class="fas fa-sort ms-1" aria-hidden="true"></i>
+              </button>
+            </th>
+            <th scope="col" role="columnheader" aria-sort="none">
+                Price
+                <i class="fas fa-sort ms-1" aria-hidden="true"></i>
+              </button>
+            </th>
+            <th scope="col" role="columnheader">
+              
+              QNT
+            </th>
+            <th scope="col" role="columnheader">
+              
+              Total
+            </th>
+            <th scope="col" role="columnheader">
+              
+              Date
+            </th>
+              <th scope="col" role="columnheader">
+              
+              Actipn
+            </th>
+            
+
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in products %}
+
+          <tr role="row">
+            <td role="cell"> {{p.name}} </td>
+            <td role="cell">{{p.price}}  </td>
+            <td role="cell">{{p.quantity}}  </td>
+            <td role="cell">{{p.total}}  </td>
+            <td role="cell">{{p.date}}  </td>
+            <td  role="cell">
+              <a class="btn btn-info" href="{% url "Editproduct" p.id %}">Edit</a>
+              <a class="btn btn-danger" href="{% url "Deleteproduct" p.id %}">Delete</a>
+            </td>
+            
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    
+    <!-- Screen reader announcements -->
+    <div class="visually-hidden" role="status" aria-live="polite" id="tableStatus">
+      Table sorting and action status updates
+    </div>
+
+
+
+ {% endblock %}
